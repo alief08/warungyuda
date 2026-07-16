@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warung Yuda — Undangan, Website & Elektronik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C1620;
+    --navy-950:#0E1B2B;
+    --navy-900:#132A42;
+    --blue-deep:#1C3D5E;
+    --blue-mid:#3E6E93;
+    --blue-soft:#9DBED6;
+    --blue-pale:#DCE7EE;
+    --paper:#F3F4F5;
+    --paper-dim:#EAEBEC;
+    --gray-200:#DEE1E4;
+    --gray-400:#AEB6BD;
+    --gray-500:#828B93;
+    --gray-700:#4B535A;
+    --gray-800:#2C3237;
+    --line:#C7CFD5;
+    --font-display:'Fraunces', serif;
+    --font-body:'Manrope', sans-serif;
+    --font-mono:'Space Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--gray-800);
+    font-family:var(--font-body);
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--blue-deep);color:var(--paper);}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--blue-mid); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- SEAL MARK (signature element) ---------- */
+  .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;position:relative;flex-shrink:0;
+  }
+  .seal svg{width:100%;height:100%;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(243,244,245,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-name{
+    font-family:var(--font-display);
+    font-size:19px;font-weight:600;letter-spacing:0.02em;
+    color:var(--navy-950);
+  }
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{
+    font-size:13.5px;font-weight:500;color:var(--gray-700);
+    letter-spacing:0.03em;
+    position:relative;padding:4px 0;
+    transition:color .25s ease;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--blue-deep);transition:width .3s ease;
+  }
+  .nav-links a:hover{color:var(--navy-950);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-size:13px;font-weight:600;color:var(--paper);
+    background:var(--navy-950);padding:11px 22px;border-radius:2px;
+    letter-spacing:0.02em;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .nav-cta:hover{background:var(--blue-deep);transform:translateY(-1px);}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:196px 0 120px;
+    position:relative;
+    background:
+      radial-gradient(ellipse 900px 500px at 82% -8%, rgba(62,110,147,0.14), transparent 60%),
+      var(--paper);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:64px;align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--blue-mid);font-weight:700;
+    display:flex;align-items:center;gap:10px;margin-bottom:26px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--blue-mid);}
+  h1{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:clamp(40px, 5.4vw, 68px);
+    line-height:1.06;
+    color:var(--navy-950);
+    letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--blue-deep);}
+  .hero-sub{
+    margin-top:26px;font-size:17px;color:var(--gray-700);
+    max-width:460px;line-height:1.7;
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--navy-950);color:var(--paper);
+    padding:15px 30px;font-size:14px;font-weight:600;letter-spacing:0.02em;
+    border-radius:2px;transition:background .25s ease, transform .25s ease;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-primary:hover{background:var(--blue-deep);transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--gray-400);color:var(--navy-950);
+    padding:15px 28px;font-size:14px;font-weight:600;border-radius:2px;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .btn-ghost:hover{border-color:var(--navy-950);background:rgba(28,61,94,0.05);}
+
+  .hero-mark{
+    position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  }
+  .hero-mark svg{width:88%;height:88%;}
+  .orbit-label{
+    position:absolute;font-family:var(--font-mono);font-size:10.5px;
+    letter-spacing:0.1em;color:var(--gray-500);
+    background:var(--paper);padding:4px 10px;border:1px solid var(--line);border-radius:20px;
+  }
+  .orbit-label.o1{top:6%;left:0;}
+  .orbit-label.o2{bottom:12%;right:2%;}
+  .orbit-label.o3{top:44%;left:-4%;}
+
+  .hero-stats{
+    display:flex;gap:48px;margin-top:74px;padding-top:36px;border-top:1px solid var(--line);
+  }
+  .stat-num{font-family:var(--font-display);font-size:30px;color:var(--navy-950);font-weight:600;}
+  .stat-label{font-size:12.5px;color:var(--gray-500);margin-top:4px;letter-spacing:0.02em;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:118px 0;}
+  .section-head{max-width:640px;margin-bottom:72px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-title{
+    font-family:var(--font-display);font-weight:500;
+    font-size:clamp(30px,3.6vw,44px);color:var(--navy-950);
+    line-height:1.12;margin-top:14px;
+  }
+  .section-desc{margin-top:18px;color:var(--gray-700);font-size:16px;max-width:520px;}
+  .section-desc.center{margin-left:auto;margin-right:auto;}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--navy-950);color:var(--paper);}
+  .services .eyebrow{color:var(--blue-soft);}
+  .services .eyebrow::before{background:var(--blue-soft);}
+  .services .section-title{color:var(--paper);}
+  .services .section-desc{color:var(--gray-400);}
+
+  .service-list{display:flex;flex-direction:column;}
+  .service-row{
+    display:grid;grid-template-columns:120px 1fr 1fr;gap:40px;
+    padding:44px 0;border-top:1px solid rgba(255,255,255,0.12);
+    align-items:start;
+  }
+  .service-row:last-child{border-bottom:1px solid rgba(255,255,255,0.12);}
+  .service-tag{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.08em;
+    color:var(--blue-soft);padding-top:6px;
+  }
+  .service-name{
+    font-family:var(--font-display);font-size:28px;font-weight:500;
+    color:var(--paper);display:flex;align-items:center;gap:16px;
+  }
+  .service-name .seal{width:30px;height:30px;}
+  .service-body p{color:var(--gray-400);font-size:15px;line-height:1.7;}
+  .service-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .service-tags span{
+    font-size:11.5px;font-family:var(--font-mono);color:var(--blue-soft);
+    border:1px solid rgba(157,190,214,0.35);padding:5px 11px;border-radius:20px;
+  }
+
+  /* ---------- PORTFOLIO ---------- */
+  .portfolio-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .p-card{
+    background:var(--paper);position:relative;min-height:340px;
+    display:flex;flex-direction:column;
+    transition:background .3s ease;
+  }
+  .p-card:hover{background:var(--paper-dim);}
+  .p-card:hover .p-cover{background:var(--navy-900);}
+  .p-card:hover .p-cover svg{transform:translateY(-2px);}
+  .p-cover{
+    height:148px;background:var(--navy-950);display:flex;align-items:center;justify-content:center;
+    border-bottom:1px solid var(--line);overflow:hidden;transition:background .3s ease;
+  }
+  .p-cover svg{width:104px;height:104px;transition:transform .3s ease;}
+  .p-body{padding:26px 30px 30px;display:flex;flex-direction:column;flex:1;justify-content:space-between;}
+  .p-card .seal{width:26px;height:26px;opacity:0.5;}
+  .p-cat{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.1em;
+    color:var(--blue-mid);text-transform:uppercase;
+  }
+  .p-title{
+    font-family:var(--font-display);font-size:22px;color:var(--navy-950);
+    margin-top:8px;font-weight:500;
+  }
+  .p-desc{font-size:13.5px;color:var(--gray-500);margin-top:10px;}
+  .p-foot{
+    display:flex;justify-content:space-between;align-items:center;margin-top:26px;
+    font-size:12px;color:var(--gray-500);
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process-list{display:flex;flex-direction:column;}
+  .p-step{
+    display:grid;grid-template-columns:90px 1fr;gap:32px;padding:34px 0;
+    border-top:1px solid var(--line);align-items:baseline;
+  }
+  .p-step:last-child{border-bottom:1px solid var(--line);}
+  .p-step-num{font-family:var(--font-mono);font-size:14px;color:var(--blue-mid);font-weight:700;}
+  .p-step-title{font-family:var(--font-display);font-size:21px;color:var(--navy-950);font-weight:500;}
+  .p-step-desc{font-size:14.5px;color:var(--gray-700);margin-top:6px;max-width:560px;}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{
+    background:var(--blue-pale);
+    padding:100px 0;
+  }
+  .t-quote{
+    font-family:var(--font-display);font-style:italic;font-weight:400;
+    font-size:clamp(24px,3vw,34px);color:var(--navy-950);line-height:1.4;
+    max-width:820px;
+  }
+  .t-attr{margin-top:30px;display:flex;align-items:center;gap:14px;}
+  .t-attr-name{font-weight:600;font-size:14.5px;color:var(--navy-950);}
+  .t-attr-role{font-size:13px;color:var(--gray-700);}
+  .t-dot{width:6px;height:6px;border-radius:50%;background:var(--blue-mid);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{background:var(--ink);color:var(--paper);padding:110px 0 40px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:60px;padding-bottom:70px;border-bottom:1px solid rgba(255,255,255,0.12);}
+  .footer-title{
+    font-family:var(--font-display);font-size:clamp(30px,3.4vw,42px);font-weight:500;
+    line-height:1.15;color:var(--paper);
+  }
+  .footer-title em{color:var(--blue-soft);font-style:italic;font-weight:400;}
+  .footer-desc{margin-top:20px;color:var(--gray-400);font-size:15px;max-width:400px;}
+  .footer-col h4{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--blue-soft);margin-bottom:20px;
+  }
+  .footer-col a, .footer-col p{
+    display:block;color:var(--gray-400);font-size:14.5px;margin-bottom:12px;
+    transition:color .2s ease;
+  }
+  .footer-col a:hover{color:var(--paper);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;padding-top:30px;
+    font-size:12.5px;color:var(--gray-500);flex-wrap:wrap;gap:14px;
+  }
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-mark{max-width:320px;margin:0 auto;order:-1;}
+    .hero{padding:150px 0 80px;}
+    .nav-links{position:fixed;top:0;right:0;height:100vh;width:min(78vw,320px);
+      background:var(--paper);flex-direction:column;justify-content:center;align-items:flex-start;
+      padding:40px;gap:26px;transform:translateX(100%);transition:transform .35s ease;
+      box-shadow:-8px 0 30px rgba(0,0,0,0.08); z-index:99;}
+    .nav-links.open{transform:translateX(0);}
+    .nav-cta{display:none;}
+    .nav-links a{font-size:16px;}
+    .nav-toggle{
+      display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;
+      z-index:101;padding:8px;
+    }
+    .nav-toggle span{width:22px;height:2px;background:var(--navy-950);display:block;}
+    .service-row{grid-template-columns:1fr;gap:14px;}
+    .service-tag{padding-top:0;}
+    .portfolio-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:44px;}
+    .p-step{grid-template-columns:1fr;gap:8px;}
+    .section{padding:80px 0;}
+    .hero-stats{gap:32px;flex-wrap:wrap;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="seal">
+        <img src="warungyudanobg.png" alt="Logo Warung Yuda" style="width:100%;height:100%;object-fit:contain;">
+      </span>
+      <span class="brand-name">Warung Yuda</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#layanan">Layanan</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#proses">Proses</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="eyebrow">Studio Kreatif &amp; Teknis</div>
+      <h1>Warung<br> <em>Yuda.</em></h1>
+      <p class="hero-sub">Kami merancang undangan, membangun website, dan membuat design toko anda serta jasa editing video short — beberapa kerajinan berbeda, satu standar ketelitian yang sama.</p>
+      <div class="hero-actions">
+        <a href="#kontak" class="btn-primary">Konsultasi Gratis →</a>
+        <a href="#portofolio" class="btn-ghost">Lihat Portofolio</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">300+</div>
+          <div class="stat-label">Undangan Tercetak</div>
+        </div>
+        <div>
+          <div class="stat-num">24 Jam</div>
+          <div class="stat-label">Fast Respon</div>
+        </div>
+        <div>
+          <div class="stat-num">2 thn</div>
+          <div class="stat-label">Melayani klien</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-mark reveal in">
+      <img src="warungyudanobg.png" alt="Logo Warung Yuda" style="width:82%;height:auto;object-fit:contain;">
+      <span class="orbit-label o1">undangan</span>
+      <span class="orbit-label o2">website</span>
+      <span class="orbit-label o3">elektronik</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="layanan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Layanan</div>
+      <h2 class="section-title">Tiga kerajinan,<br>satu standar.</h2>
+      <p class="section-desc">Setiap layanan berdiri sendiri, namun dikerjakan dengan proses dan perhatian detail yang sama — dari kertas undangan hingga baris kode.</p>
+    </div>
+
+    <div class="service-list">
+      <div class="service-row reveal">
+        <div class="service-tag">A — Undangan</div>
+        <div class="service-name">
+          <span class="seal"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="#9DBED6" stroke-width="1.2"/><path d="M12 20c2-6 14-6 16 0M12 20c2 6 14 6 16 0" stroke="#9DBED6" stroke-width="1.2"/></svg></span>
+          Undangan Pernikahan &amp; Acara
+        </div>
+        <div class="service-body">
+          <p>Undangan digital dan cetak yang dirancang khusus sesuai cerita Anda — motion invitation, RSVP online, hingga kartu cetak dengan sentuhan foil dan emboss.</p>
+          <div class="service-tags">
+            <span>Undangan Digital</span><span>Cetak Premium</span><span>RSVP Online</span><span>Motion Invitation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-tag">B — Website</div>
+        <div class="service-name">
+          <span class="seal"><svg viewBox="0 0 40 40" fill="none"><rect x="5" y="9" width="30" height="22" rx="1.5" stroke="#9DBED6" stroke-width="1.2"/><line x1="5" y1="15" x2="35" y2="15" stroke="#9DBED6" stroke-width="1.2"/><circle cx="9" cy="12" r="0.9" fill="#9DBED6"/></svg></span>
+          Pembuatan Website
+        </div>
+        <div class="service-body">
+          <p>Website company profile, toko online, hingga landing page undangan digital — dibangun ringan, cepat diakses, dan mudah dikelola sendiri oleh Anda.</p>
+          <div class="service-tags">
+            <span>Company Profile</span><span>Toko Online</span><span>Undangan Digital</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-tag">C — Elektronik</div>
+        <div class="service-name">
+          <span class="seal"><svg viewBox="0 0 40 40" fill="none"><rect x="13" y="13" width="14" height="14" rx="1.5" stroke="#9DBED6" stroke-width="1.2"/><line x1="20" y1="6" x2="20" y2="13" stroke="#9DBED6" stroke-width="1.2"/><line x1="20" y1="27" x2="20" y2="34" stroke="#9DBED6" stroke-width="1.2"/><line x1="6" y1="20" x2="13" y2="20" stroke="#9DBED6" stroke-width="1.2"/><line x1="27" y1="20" x2="34" y2="20" stroke="#9DBED6" stroke-width="1.2"/></svg></span>
+          Penjualan Elektronik
+        </div>
+        <div class="service-body">
+          <p>Kurasi gadget dan perangkat elektronik — laptop, aksesori kerja, hingga perangkat rumah pintar, lengkap dengan garansi resmi dan konsultasi kebutuhan.</p>
+          <div class="service-tags">
+            <span>Laptop &amp; PC</span><span>Aksesori</span><span>Smart Home</span><span>Garansi Resmi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="service-row reveal">
+        <div class="service-tag">D — Design and Editing Video Short</div>
+        <div class="service-name">
+          <span class="seal"><svg viewBox="0 0 40 40" fill="none"><rect x="13" y="13" width="14" height="14" rx="1.5" stroke="#9DBED6" stroke-width="1.2"/><line x1="20" y1="6" x2="20" y2="13" stroke="#9DBED6" stroke-width="1.2"/><line x1="20" y1="27" x2="20" y2="34" stroke="#9DBED6" stroke-width="1.2"/><line x1="6" y1="20" x2="13" y2="20" stroke="#9DBED6" stroke-width="1.2"/><line x1="27" y1="20" x2="34" y2="20" stroke="#9DBED6" stroke-width="1.2"/></svg></span>
+          Membuat Design dan Editing Video Pendek
+        </div>
+        <div class="service-body">
+          <p>Kurasi gadget dan perangkat elektronik — laptop, aksesori kerja, hingga perangkat rumah pintar, lengkap dengan garansi resmi dan konsultasi kebutuhan.</p>
+          <div class="service-tags">
+            <span>Canva</span><span>Capcut</span><span>Instagram Short</span><span>Garansi Resmi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section class="section" id="portofolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Portofolio</div>
+      <h2 class="section-title">Karya pilihan.</h2>
+      <p class="section-desc">Sebagian kecil proyek yang telah kami rancang dan kerjakan untuk klien dari berbagai kebutuhan.</p>
+    </div>
+
+    <div class="portfolio-grid reveal">
+      <div class="p-card">
+        <div class="p-cover">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="15" y="28" width="70" height="48" rx="3" stroke="#9DBED6" stroke-width="1.6"/>
+            <path d="M15 31 L50 58 L85 31" stroke="#9DBED6" stroke-width="1.6"/>
+            <circle cx="50" cy="55" r="10" fill="#3E6E93"/>
+            <path d="M46 52c2 2 6 2 8 0" stroke="#0E1B2B" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div>
+            <div class="p-cat">Undangan Cetak</div>
+            <div class="p-title">Dinda &amp; Galih</div>
+            <div class="p-desc">Undangan Cetak yang bertemakan bunga yang indah.</div>
+          </div>
+          <div class="p-foot"><span>400+ Undangan tercetak</span><span>2026</span></div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-cover">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="12" y="20" width="76" height="56" rx="3" stroke="#9DBED6" stroke-width="1.6"/>
+            <line x1="12" y1="33" x2="88" y2="33" stroke="#9DBED6" stroke-width="1.6"/>
+            <circle cx="20" cy="26.5" r="1.6" fill="#9DBED6"/>
+            <circle cx="26" cy="26.5" r="1.6" fill="#9DBED6"/>
+            <circle cx="32" cy="26.5" r="1.6" fill="#9DBED6"/>
+            <text x="50" y="60" font-family="Space Mono, monospace" font-size="18" fill="#3E6E93" text-anchor="middle">&lt;/&gt;</text>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div>
+            <div class="p-cat">Website</div>
+            <div class="p-title">Abadi Service</div>
+            <div class="p-desc">Company profile dan katalog produk untuk Rental AC dan Kipas embun.</div>
+          </div>
+          <div class="p-foot"><span>Company Profile</span><span>2025</span></div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-cover">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="22" y="22" width="56" height="38" rx="2" stroke="#9DBED6" stroke-width="1.6"/>
+            <line x1="30" y1="32" x2="60" y2="32" stroke="#3E6E93" stroke-width="1.6"/>
+            <line x1="30" y1="40" x2="52" y2="40" stroke="#3E6E93" stroke-width="1.2"/>
+            <line x1="30" y1="48" x2="46" y2="48" stroke="#3E6E93" stroke-width="1.2"/>
+            <path d="M14 66 L86 66 L80 76 L20 76 Z" stroke="#9DBED6" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div>
+            <div class="p-cat">Elektronik</div>
+            <div class="p-title">Katalog Alat Kantor</div>
+            <div class="p-desc">Perangkat kerja untuk anda dan tim — laptop hingga printer.</div>
+          </div>
+          <div class="p-foot"><span>20+ Produk Terjual</span><span>2026</span></div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-cover">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="20" y="18" width="60" height="64" rx="2" stroke="#9DBED6" stroke-width="1.6"/>
+            <line x1="20" y1="50" x2="80" y2="50" stroke="#3E6E93" stroke-width="1.6"/>
+            <line x1="50" y1="18" x2="50" y2="82" stroke="#9DBED6" stroke-width="1" stroke-dasharray="2 3"/>
+            <circle cx="50" cy="50" r="4" fill="#3E6E93"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div>
+            <div class="p-cat">Undangan Cetak</div>
+            <div class="p-title">Acara Buka Bersama</div>
+            <div class="p-desc">Undangan cetak dengan design custom.</div>
+          </div>
+          <div class="p-foot"><span>100+ Undangan Tercetak</span><span>2025</span></div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-cover">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M18 24h10l8 40h42l8-28H36" stroke="#9DBED6" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+            <circle cx="40" cy="80" r="4" stroke="#9DBED6" stroke-width="1.4"/>
+            <circle cx="68" cy="80" r="4" stroke="#9DBED6" stroke-width="1.4"/>
+            <line x1="36" y1="64" x2="72" y2="64" stroke="#3E6E93" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div>
+            <div class="p-cat">Website</div>
+            <div class="p-title">Pesan Tanpa Antri</div>
+            <div class="p-desc">Website pemesanan makanan tanpa antri, terintegrasi dengan pembayaran digital.</div>
+          </div>
+          <div class="p-foot"><span>Pesan Makanan</span><span>2026</span></div>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-cover">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="15" y="28" width="70" height="48" rx="3" stroke="#9DBED6" stroke-width="1.6"/>
+            <path d="M15 31 L50 58 L85 31" stroke="#9DBED6" stroke-width="1.6"/>
+            <circle cx="50" cy="55" r="10" fill="#3E6E93"/>
+            <path d="M46 52c2 2 6 2 8 0" stroke="#0E1B2B" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div>
+            <div class="p-cat">Undangan Digital</div>
+            <div class="p-title">Intan  &amp; Akbar</div>
+            <div class="p-desc">Undangan Digital yang dilengkapi dengan countdown.</div>
+          </div>
+          <div class="p-foot"><span>Undangan Digital</span><span>2025</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section" id="proses" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Proses</div>
+      <h2 class="section-title">Bagaimana kami bekerja.</h2>
+      <p class="section-desc">Empat tahap yang sama kami terapkan untuk setiap proyek, apa pun layanannya.</p>
+    </div>
+    <div class="process-list reveal">
+      <div class="p-step">
+        <div class="p-step-num">01</div>
+        <div>
+          <div class="p-step-title">Konsultasi</div>
+          <div class="p-step-desc">Kami memahami kebutuhan, referensi, dan anggaran Anda melalui diskusi singkat — online maupun tatap muka.</div>
+        </div>
+      </div>
+      <div class="p-step">
+        <div class="p-step-num">02</div>
+        <div>
+          <div class="p-step-title">Rancangan Awal</div>
+          <div class="p-step-desc">Kami menyusun konsep desain atau daftar produk, lengkap dengan estimasi waktu dan biaya.</div>
+        </div>
+      </div>
+      <div class="p-step">
+        <div class="p-step-num">03</div>
+        <div>
+          <div class="p-step-title">Revisi Bersama</div>
+          <div class="p-step-desc">Anda memberi masukan, kami menyempurnakan detail — tipografi, tata letak, hingga fitur — sampai sesuai.</div>
+        </div>
+      </div>
+      <div class="p-step">
+        <div class="p-step-num">04</div>
+        <div>
+          <div class="p-step-title">Pengiriman &amp; Dukungan</div>
+          <div class="p-step-desc">File final, website, atau produk dikirim — disertai pendampingan purnajual bila dibutuhkan.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIAL ================= -->
+<section class="testimonial">
+  <div class="wrap reveal">
+    <p class="t-quote">"Konsistensi menciptakan kebiasaan. Kebiasaan menciptakan reputasi. Reputasi menciptakan kesuksesan."</p>
+    <div class="t-attr">
+      <span class="t-attr-name">Alief Yudharmawan Ananda</span>
+      <span class="t-dot"></span>
+      <span class="t-attr-role">Developer Undangan &amp; Website, 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER / CONTACT ================= -->
+<footer id="kontak">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="reveal">
+        <h3 class="footer-title">Mari mulai<br><em>proyek Anda.</em></h3>
+        <p class="footer-desc">Ceritakan kebutuhan Anda — undangan, website, atau elektronik — dan kami akan menghubungi Anda dalam 1x24 jam.</p>
+        <div class="hero-actions" style="margin-top:32px;">
+          <a href="https://wa.me/6283140985240" class="btn-primary">Chat via WhatsApp →</a>
+        </div>
+      </div>
+      <div class="footer-col reveal">
+        <h4>Kontak</h4>
+        <a href="mailto:yudharmwn@gmail.com.id">yudharmwn@gmail.com</a>
+        <a href="tel:+6283140985240">+62 831-4098-5240</a>
+        <p>Samarinda, Kalimantan Timur</p>
+      </div>
+      <div class="footer-col reveal">
+        <h4>Jelajahi</h4>
+        <a href="#layanan">Layanan</a>
+        <a href="#portofolio">Portofolio</a>
+        <a href="#proses">Proses</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Warung Yuda. Seluruh hak cipta dilindungi.</span>
+      <span>Dirancang dengan ketelitian di Samarinda.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
